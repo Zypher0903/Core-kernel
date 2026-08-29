@@ -24,9 +24,8 @@ void PCI::initialize() {
                 uint32_t vendor_device = pci_read(bus, slot, func, 0);
                 uint16_t vendor = vendor_device & 0xFFFF;
                 
-                if (vendor != 0xFFFF) {
-                    device_count++;
-                }
+                if (vendor != 0xFFFF) // We don't use {} if the 'if' statment is one line
+                    device_count++; 
             }
         }
     }
